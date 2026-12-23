@@ -159,7 +159,11 @@ function card() {
   const w = deck[0];
   app.innerHTML = `<p class="sub">剩 ${deck.length} 張${st.srs[w.id] ? '' : '，新單字'}</p><section class="box"><p class="vi" lang="vi">${esc(tx(w))}</p><p class="zh hide">${esc(w.zh)}${w.viS ? `<span class="sub">（北越 ${esc(w.vi)}，南越 ${esc(w.viS)}）</span>` : ''}</p>
   <div class="row"><button id="p" class="go">聽發音</button><button id="nsp">南北輪流聽</button></div><p class="msg" role="status">先聽、跟著唸，想一想意思。</p>
-  <div class="row" id="a"><button id="see">看答案</button></div></section>`;
+  <div class="row" id="a"><button id="see">看答案</button></div></section>
+  <div class="row"><button id="wp" ${deck.length < 2 ? 'disabled' : ''}>上一個</button><button id="wn" ${deck.length < 2 ? 'disabled' : ''}>下一個</button></div>
+  <p class="sub">「上一個／下一個」只是翻看。看答案後按「記得」，才算學會這個字，並排進之後的複習。</p>`;
+  $('#wp').onclick = () => { deck.unshift(deck.pop()); halt(); card(); };
+  $('#wn').onclick = () => { deck.push(deck.shift()); halt(); card(); };
   $('#p').onclick = () => play([[snd(w)]]); $('#nsp').onclick = () => play([[snd(w, 'N')], [snd(w, 'S')]]);
   $('#see').onclick = () => {
     $('.zh').classList.remove('hide'); $('#a').innerHTML = '<button id="no">忘記了</button><button id="yes" class="go">記得</button>';
