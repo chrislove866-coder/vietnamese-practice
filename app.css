@@ -1,0 +1,33 @@
+:root{--bg:#f4f6f3;--card:#fff;--ink:#1d2b26;--sub:#5b6b64;--line:#d6ded9;--main:#0f6b57;--mine:#c4501b;--soft:#e4efea}
+@media(prefers-color-scheme:dark){:root{--bg:#121a17;--card:#1b2622;--ink:#e8f0ec;--sub:#9db0a7;--line:#33433c;--main:#5cc4a8;--mine:#ff9560;--soft:#22372f}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif}
+header{max-width:760px;margin:auto;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:700;color:var(--ink);text-decoration:none}
+.seg{display:flex;gap:6px}.seg button{min-height:40px;padding:4px 12px}
+#tabs{max-width:760px;margin:auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+#tabs a{padding:10px 12px;color:var(--sub);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+#tabs a.on{color:var(--main);border-color:var(--main);font-weight:600}
+main{max-width:760px;margin:auto;padding:18px 16px 48px;outline:0}
+button,select,input[type=file]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:8px 14px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--main);color:var(--main);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>button{flex:1 1 auto;white-space:nowrap}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}
+.vi{font-size:27px;line-height:1.45;font-weight:600;margin:0;overflow-wrap:anywhere}.zh{margin:8px 0 0;font-size:19px}.sub{margin:4px 0 0;color:var(--sub);font-size:15px}
+.hide{visibility:hidden}h1{font-size:22px;margin:0 0 6px}h2{font-size:15px;margin:20px 0 6px;color:var(--sub);font-weight:600}
+.go{background:var(--main);border-color:var(--main);color:var(--bg);font-weight:600}
+.rec{border-color:var(--mine);color:var(--mine);font-weight:600}.rec.on{background:var(--mine);color:#fff}
+canvas{width:100%;height:170px;display:block;margin-top:12px;border-top:1px solid var(--line)}
+.key i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin:0 6px 0 12px}
+.msg{min-height:26px;margin:8px 0 0;font-size:15px;color:var(--sub)}
+.todo{list-style:none;padding:0;margin:0}.todo li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.todo li:first-child{border:0}.todo button{flex:none}
+.ans{display:grid;gap:8px;margin-top:14px}.ans button{text-align:left;font-size:18px}.ans .yes{background:var(--soft);border-color:var(--main);border-width:2px}.ans .no{border-color:var(--mine);border-width:2px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--sub);font-size:14px;border:0}td small{color:var(--sub);display:block}
+td button{min-height:36px;padding:2px 8px;border:0;background:none;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--main)}
+footer{max-width:760px;margin:auto;padding:14px 16px 32px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}footer p{margin:0 0 8px}footer button{font-size:14px}
+dialog{width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.65)}dialog ol{padding-left:22px;margin:12px 0}dialog li{margin:8px 0}
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
